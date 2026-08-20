@@ -1,0 +1,37 @@
+-- 1. academy verilenler bazasinin yaradilmasi ve secilmesi
+create database academy;
+go
+
+use academy;
+go
+
+-- 2. groups cedvelinin yaradilmasi
+create table groups (
+    id int identity(1,1) primary key not null,
+    name nvarchar(10) not null unique check (name <> ''),
+    rating int not null check (rating between 0 and 5),
+    year int not null check (year between 1 and 5)
+);
+
+-- 3. departments (chairs) cedvelinin yaradilmasi
+create table departments (
+    id int identity(1,1) primary key not null,
+    financing money not null default 0 check (financing >= 0),
+    name nvarchar(100) not null unique check (name <> '')
+);
+
+-- 4. faculties cedvelinin yaradilmasi
+create table faculties (
+    id int identity(1,1) primary key not null,
+    name nvarchar(100) not null unique check (name <> '')
+);
+
+-- 5. teachers cedvelinin yaradilmasi
+create table teachers (
+    id int identity(1,1) primary key not null,
+    employmentdate date not null check (employmentdate >= '1990-01-01'),
+    name nvarchar(max) not null check (name <> ''),
+    premium money not null default 0 check (premium >= 0),
+    salary money not null check (salary > 0),
+    surname nvarchar(max) not null check (surname <> '')
+);

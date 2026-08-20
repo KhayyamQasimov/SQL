@@ -1,0 +1,54 @@
+-- Hazirliq: Əsas (Parent) ve Əlaqeli (Child) cedvellerin yaradilmasi
+
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+-- 1. NO ACTION (və ya RESTRICT)
+-- Ana cedveldeki melumat silindikdə və ya yeniləndikdə əgər ona bagli uşaq cedvelde melumat varsa, əməliyyata icaze verilmir (xeta qaytarir).
+CREATE TABLE Employees_NoAction (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT,
+    CONSTRAINT FK_Emp_Dept_NoAction FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+);
+
+-- 2. CASCADE
+-- Ana cedvelde melumat silindikde ve ya yenilendikde, ona bagli olan uşaq cedveldeki melumatlar da avtomatik olaraq silinir ve ya yenilenir.
+CREATE TABLE Employees_Cascade (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT,
+    CONSTRAINT FK_Emp_Dept_Cascade FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- 3. SET NULL
+-- Ana cedveldeki melumat silindikdə ve ya yeniləndikdə, uşaq cədvəldəki müvafiq xana NULL qiymeti alir.
+CREATE TABLE Employees_SetNull (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT NULL, -- Bu xana NULL qebul ede bilmelidir
+    CONSTRAINT FK_Emp_Dept_SetNull FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+        ON UPDATE SET NULL
+        ON DELETE SET NULL
+);
+
+-- 4. SET DEFAULT
+-- Ana cedveldeki melumat silindikdə ve ya yeniləndikdə, uşaq cədvəldəki müvafiq xana evvelceden teyin olunmus susmaya gore (DEFAULT) deyeri alir.
+CREATE TABLE Employees_SetDefault (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT DEFAULT 1, -- Susmaya gore deyer (meselen: 1)
+    CONSTRAINT FK_Emp_Dept_SetDefault FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+        ON UPDATE SET DEFAULT
+        ON DELETE SET DEFAULT
+);

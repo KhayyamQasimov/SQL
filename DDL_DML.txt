@@ -1,0 +1,74 @@
+-- 1. Print departments table but arrange its fields in the reverse order.
+SELECT Name, Financing, Id
+FROM Departments;
+
+-- 2. Print group names and their ratings using "Group Name" and "Group Rating", respectively.
+SELECT Name AS [Group Name], Rating AS [Group Rating]
+FROM Groups;
+
+-- 3. Print surname, percentage of wage rate to premium ratio and percentage of wage rate to salary ratio.
+SELECT Surname,
+       (Salary / Premium) * 100 AS [Wage Rate To Premium Ratio (%)],
+       (Salary / (Salary + Premium)) * 100 AS [Wage Rate To Total Salary Ratio (%)]
+FROM Teachers
+WHERE Premium > 0;
+
+-- 4. Print the faculty table as a single field: "The dean of faculty [faculty] is [dean]".
+SELECT 'The dean of faculty ' + Name + ' is ' + Dean AS [Faculty Dean Info]
+FROM Faculties;
+
+-- 5. Identify names of the teachers who are professors and whose wage rate exceeds 1050.
+SELECT Surname, Name
+FROM Teachers
+WHERE IsProfessor = 1 AND Salary > 1050;
+
+-- 6. Print names of the departments whose funding is less than 11,000 or more than 25,000.
+SELECT Name
+FROM Departments
+WHERE Financing < 11000 OR Financing > 25000;
+
+-- 7. Print names of faculties other than Computer Science.
+SELECT Name
+FROM Faculties
+WHERE Name <> 'Computer Science';
+
+-- 8. Print names and positions of teachers who are not professors.
+SELECT Name, Surname, Position
+FROM Teachers
+WHERE IsProfessor = 0;
+
+-- 9. Print surnames, positions, wage rates, and premia of assistants whose premium is in the range from 160 to 550.
+SELECT Surname, Position, Salary, Premium
+FROM Teachers
+WHERE IsAssistant = 1 AND Premium BETWEEN 160 AND 550;
+
+-- 10. Print surnames and wage rates of assistants.
+SELECT Surname, Salary
+FROM Teachers
+WHERE IsAssistant = 1;
+
+-- 11. Print surnames and positions of the teachers who were hired before 01.01.2000.
+SELECT Surname, Position
+FROM Teachers
+WHERE EmploymentDate < '2000-01-01';
+
+-- 12. Print names of the departments in alphabetical order up to the Software Development Department.
+SELECT Name AS [Name of Department]
+FROM Departments
+WHERE Name <= 'Software Development'
+ORDER BY Name ASC;
+
+-- 13. Print names of the assistants whose salary (amount of wage rate and premium) is not more than 1200.
+SELECT Name, Surname
+FROM Teachers
+WHERE IsAssistant = 1 AND (Salary + Premium) <= 1200;
+
+-- 14. Print names of groups of the 5th year whose rating is in the range from 2 to 4.
+SELECT Name
+FROM Groups
+WHERE Year = 5 AND Rating BETWEEN 2 AND 4;
+
+-- 15. Print names of assistants whose wage rate is less than 550 or premium is less than 200.
+SELECT Name, Surname
+FROM Teachers
+WHERE IsAssistant = 1 AND (Salary < 550 OR Premium < 200);

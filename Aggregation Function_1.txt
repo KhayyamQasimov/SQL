@@ -1,0 +1,86 @@
+-- 1. print number of teachers in the software development department.
+select count(distinct l.teacherid) as [teachercount]
+from teachers t
+join lectures l on t.id = l.teacherid
+join groupslectures gl on l.id = gl.lectureid
+join groups g on gl.groupid = g.id
+join departments d on g.departmentid = d.id
+where d.name = 'software development';
+
+-- 2. print number of lectures that the teacher "dave mcqueen" delivers.
+select count(l.id) as [lecturecount]
+from lectures l
+join teachers t on l.teacherid = t.id
+where t.name = 'dave' and t.surname = 'mcqueen';
+
+-- 3. print number of classes given in the classroom "d201".
+select count(id) as [classcount]
+from lectures
+where lectureroom = 'd201';
+
+-- 4. print names of the classrooms and number of lectures delivered in them.
+select lectureroom, count(id) as [lecturecount]
+from lectures
+group by lectureroom;
+
+-- 5. print number of students attending lectures of the teacher "jack underhill".
+-- eger groups cedvelinde studentcount sutunu varsa:
+select sum(g.studentcount) as [studentcount]
+from groups g
+join groupslectures gl on g.id = gl.groupid
+join lectures l on gl.lectureid = l.id
+join teachers t on l.teacherid = t.id
+where t.name = 'jack' and t.surname = 'underhill';
+
+-- 6. print average wage rate of teachers of the computer science faculty.
+select avg(t.salary) as [averagesalary]
+from teachers t
+join lectures l on t.id = l.teacherid
+join groupslectures gl on l.id = gl.lectureid
+join groups g on gl.groupid = g.id
+join departments d on g.departmentid = d.id
+join faculties f on d.facultyid = f.id
+where f.name = 'computer science';
+
+-- 7. print minimum and maximum number of students among all groups.
+-- eger groups cedvelinde studentcount sutunu varsa:
+select min(studentcount) as [minstudents], max(studentcount) as [maxstudents]
+from groups;
+
+-- 8. print average financing fund of departments.
+select avg(financing) as [averagefinancing]
+from departments;
+
+-- 9. print full names of teachers and number of subjects they teach.
+select t.name + ' ' + t.surname as [teacherfullname], count(distinct l.subjectid) as [subjectcount]
+from teachers t
+join lectures l on t.id = l.teacherid
+group by t.id, t.name, t.surname;
+
+-- 10. print number of lectures on each day of the week.
+select dayofweek, count(id) as [lecturecount]
+from lectures
+group by dayofweek;
+
+-- 11. print numbers of classrooms and number of departments whose lectures are delivered in them.
+select l.lectureroom, count(distinct d.id) as [departmentcount]
+from lectures l
+join groupslectures gl on l.id = gl.lectureid
+join groups g on gl.groupid = g.id
+join departments d on g.departmentid = d.id
+group by l.lectureroom;
+
+-- 12. print names of the faculties and number of subjects that are taught in them.
+select f.name as [facultyname], count(distinct l.subjectid) as [subjectcount]
+from faculties f
+join departments d on f.id = d.facultyid
+join groups g on d.id = g.departmentid
+join groupslectures gl on g.id = gl.groupid
+join lectures l on gl.lectureid = l.id
+group by f.id, f.name;
+
+-- 13. print number of lectures for each teacher-classroom pair.
+select t.name + ' ' + t.surname as [teacherfullname], l.lectureroom, count(l.id) as [lecturecount]
+from lectures l
+join teachers t on l.teacherid = t.id
+group by t.id, t.name, t.surname, l.lectureroom;
